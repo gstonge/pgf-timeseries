@@ -208,3 +208,9 @@ __marimo__/
 
 # Python environment
 .python-version
+
+# Mac stuff
+.DS_Store
+
+# Claude
+CLAUDE.md
