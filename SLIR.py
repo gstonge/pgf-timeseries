@@ -6,7 +6,7 @@ from epydemix.calibration import ABCSampler
 import pandas as pd
 
 # Define population (California age structure)
-population = epydemix.population.load_epydemix_population("United_States_California",layers=['all'])
+population = epydemix.population.load_epydemix_population("United_States__California",layers=['all'])
 
 C = np.asarray(population.contact_matrices['all'], dtype=np.float64)
 Nk = np.asarray(population.Nk, dtype=np.float64)
