@@ -214,6 +214,10 @@ __marimo__/
 
 # Claude
 CLAUDE.md
+.claude/
 
 # Thrash/archive
 thrash/
+
+# Scratch file
+scratch.ipynb
