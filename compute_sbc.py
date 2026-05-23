@@ -12,8 +12,9 @@ If the posterior is well calibrated the rank statistic is uniform on
 {0, ..., L}.
 
 The sweep covers daily- and weekly-case calibration, two lower prior bounds
-Rmin in {0.5, 1.0} (Rmax fixed at 3.0), and two posterior-sample sizes
-L in {10, 20}. Results -> dat/sbc_results.csv (long format).
+Rmin in {0.5, 1.0} (Rmax fixed at 3.0), two posterior-sample sizes
+L in {10, 20}, and both PGF surrogates (lognormal t=-10 and normal). Results ->
+dat/sbc_results.csv (long format, includes a `surrogate` column).
 
 Reproducibility: planted parameters are drawn with a dedicated Generator so the
 global np.random stream stays clean for data generation; data generation is
@@ -49,6 +50,12 @@ RMIN_VALUES = [0.5, 1.0]   # lower bounds of the uniform prior on R
 L_VALUES = [10, 20]        # number of posterior samples drawn per replicate
 num_samples = 5000      # SBC replicates per Rmin
 resolution = 200        # posterior grid points (beta)
+
+# PGF surrogate configurations: (label, surrogate name, surrogate_kwargs)
+SURROGATE_CONFIGS = [
+    ("lognormal", "lognormal", {"translation": -10}),
+    ("normal",    "normal",    {}),
+]
 
 start_date = datetime(2024, 9, 28)
 end_date = start_date + timedelta(days=Tcal - 1)
@@ -132,7 +139,6 @@ for i_rmin, Rmin in enumerate(RMIN_VALUES):
     keys = jax.random.split(jax.random.key(JAX_KEY_SEED), num=num_samples)
 
     for data_type in ("daily", "weekly"):
-        print(f"--- {data_type} posteriors ---", flush=True)
         data = simulated_daily if data_type == "daily" else simulated_weekly
 
         model = build_pgf_model(data_type == "weekly")
@@ -140,38 +146,47 @@ for i_rmin, Rmin in enumerate(RMIN_VALUES):
                             Rmax / (infectious_period * rho), resolution)
         params_batch = {'log_beta': jnp.log(grid)}
         beta_support = grid
-        loglikelihood = epgf.LogLikelihood(model, variate='data', surrogate='lognormal',
-                                           surrogate_kwargs={'translation': -10})
-        logposterior = epgf.LogPosterior(model, loglikelihood)  # uniform (flat) prior
-        logposterior_batched = jax.vmap(logposterior, in_axes=(0, None))
 
-        for i in progress_bar(range(num_samples)):
-            # No 1/beta Jacobian here: the posterior holds only the likelihood
-            # (an implicit flat prior on beta). A uniform-on-R prior is also
-            # uniform-on-beta, and planted_beta is drawn from exactly that, so
-            # `post` over the uniform-beta grid is already the correct posterior.
-            log_post = logposterior_batched(params_batch, {'data': data[i]})
-            post = jnp.exp(log_post - log_post.max())
-            post = post / post.sum()
-            # posterior evaluation is L-independent; resample for each L
-            subkeys = jax.random.split(keys[i], num=len(L_VALUES))
-            for L, subkey in zip(L_VALUES, subkeys):
-                s = jax.random.choice(subkey, beta_support, shape=(L,), p=post)
-                rank = int(jnp.searchsorted(jnp.sort(s), planted_beta[i]))
-                records.append({
-                    "data_type": data_type,
-                    "Rmin": Rmin,
-                    "Rmax": Rmax,
-                    "L": L,
-                    "replicate": i,
-                    "planted_R": float(planted_R[i]),
-                    "planted_beta": float(planted_beta[i]),
-                    "rank_statistic": rank,
-                })
+        for surrogate_label, surrogate, surrogate_kwargs in SURROGATE_CONFIGS:
+            print(f"--- {data_type} posteriors ({surrogate_label} surrogate) ---",
+                  flush=True)
+            loglikelihood = epgf.LogLikelihood(model, variate='data',
+                                               surrogate=surrogate,
+                                               surrogate_kwargs=surrogate_kwargs)
+            logposterior = epgf.LogPosterior(model, loglikelihood)  # uniform prior
+            logposterior_batched = jax.vmap(logposterior, in_axes=(0, None))
 
-        # write after each (Rmin, data_type) block so a long run is resumable
-        pd.DataFrame(records).to_csv(OUTPUT_CSV, index=False)
+            for i in progress_bar(range(num_samples)):
+                # No 1/beta Jacobian here: the posterior holds only the
+                # likelihood (an implicit flat prior on beta). A uniform-on-R
+                # prior is also uniform-on-beta, and planted_beta is drawn from
+                # exactly that, so `post` over the uniform-beta grid is already
+                # the correct posterior.
+                log_post = logposterior_batched(params_batch, {'data': data[i]})
+                post = jnp.exp(log_post - log_post.max())
+                post = post / post.sum()
+                # posterior evaluation is L-independent; resample for each L
+                subkeys = jax.random.split(keys[i], num=len(L_VALUES))
+                for L, subkey in zip(L_VALUES, subkeys):
+                    s = jax.random.choice(subkey, beta_support, shape=(L,), p=post)
+                    rank = int(jnp.searchsorted(jnp.sort(s), planted_beta[i]))
+                    records.append({
+                        "surrogate": surrogate_label,
+                        "data_type": data_type,
+                        "Rmin": Rmin,
+                        "Rmax": Rmax,
+                        "L": L,
+                        "replicate": i,
+                        "planted_R": float(planted_R[i]),
+                        "planted_beta": float(planted_beta[i]),
+                        "rank_statistic": rank,
+                    })
+
+            # write after each (Rmin, data_type, surrogate) block so a long run
+            # is resumable
+            pd.DataFrame(records).to_csv(OUTPUT_CSV, index=False)
 
 df = pd.DataFrame(records)
 print(f"\nSaved {len(df)} rows to {OUTPUT_CSV}")
-print(df.groupby(["data_type", "Rmin", "L"])["rank_statistic"].agg(["mean", "count"]))
+print(df.groupby(["surrogate", "data_type", "Rmin", "L"])["rank_statistic"]
+        .agg(["mean", "count"]))
