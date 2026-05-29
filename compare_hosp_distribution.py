@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 import epydemix
 import epgf
 
-from SLIhHR_model import sim_model, model, get_initial_conditions, beta
+from SLIhHR import sim_model, model, get_initial_conditions, beta
 
 # ---------------------------------------------------------------------------
 # Settings
