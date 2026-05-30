@@ -17,7 +17,11 @@ from datetime import datetime, timedelta
 import epydemix
 import epgf
 
-from SLIhHR import sim_model, model, get_initial_conditions, beta
+from SLIhHR import load_sim_model, load_pgf_model, load_population, get_initial_conditions
+
+sim_model = load_sim_model()
+model = load_pgf_model()
+beta = load_population().beta
 
 # ---------------------------------------------------------------------------
 # Settings
