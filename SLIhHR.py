@@ -27,7 +27,7 @@ hosp_period = 5.  # could be age-dependent but does not impact hospital admissio
 
 gamma = 1 / latent_period   # L to I
 mu = 1 / infectious_period  # I to home
-delta = 1 / home_period     # home to hosp
+delta = 1 / home_period     # home to hosp (pre-hospitalized)
 xi = 1 / hosp_period        # hosp to rec
 
 p_a = 0.45
