@@ -28,6 +28,7 @@ import pandas as pd
 
 import epgf
 from SLIhHR import (
+    asym_factor,
     load_population,
     load_pgf_model,
     mu,
@@ -141,7 +142,7 @@ def main():
         [pd.DataFrame(samples), pd.DataFrame(model.untransform(samples))],
         axis=1,
     )
-    res_pgf['R'] = pop.rho * res_pgf['beta'] / mu
+    res_pgf['R'] = asym_factor * pop.rho * res_pgf['beta'] / mu
     res_pgf['location'] = args.location
 
     inference_path = out_dir / f"hospitalization_inference_{location_key}.csv"

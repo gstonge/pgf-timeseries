@@ -34,6 +34,11 @@ p_a = 0.45
 red_a = 0.5  # reduction of infection for asymptomatic
 p_h = np.array([0.007, 0.0027, 0.0056, 0.0110, 0.0909])
 
+# Asymptomatics transmit at a reduced rate, so the mean number of secondary
+# infections is rescaled by this factor relative to the SLIR model. It relates
+# the reproduction number to the contact matrix: R = asym_factor * rho * beta / mu.
+asym_factor = 1 - p_a * (1 - red_a)
+
 R = 1.3  # default value (state-independent target reproduction number)
 
 # Default seeding intensity for the "initial infections" prior: per-state mean
@@ -80,7 +85,7 @@ def load_population(state: str = "California"):
     rho = float(np.abs(np.linalg.eigvals(C_sym)).max())  # LEV of symmetrized matrix
     pk = Nk / Nk.sum()
     n_groups = population.num_groups
-    beta = R * mu / rho
+    beta = R * mu / (asym_factor * rho)
     initial_infections = INITIAL_INFECTIONS_FRACTION * float(Nk.sum())
 
     return SimpleNamespace(
