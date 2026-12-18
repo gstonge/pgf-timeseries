@@ -1,0 +1,131 @@
+=== Trajectory 1/3 ===
+Starting ABC-SMC with 1000 particles and 8 generations
+
+Generation 1/8 (epsilon: inf)
+	Accepted 1000/1000 (acceptance rate: 100.00%)
+	Elapsed time: 00:00:04
+
+Generation 2/8 (epsilon: 171.163298)
+	Accepted 1000/2902 (acceptance rate: 34.46%)
+	Elapsed time: 00:00:15
+
+Generation 3/8 (epsilon: 136.330021)
+	Accepted 1000/2853 (acceptance rate: 35.05%)
+	Elapsed time: 00:00:15
+
+Generation 4/8 (epsilon: 84.874125)
+	Accepted 1000/2805 (acceptance rate: 35.65%)
+	Elapsed time: 00:00:15
+
+Generation 5/8 (epsilon: 48.718574)
+	Accepted 1000/3160 (acceptance rate: 31.65%)
+	Elapsed time: 00:00:17
+
+Generation 6/8 (epsilon: 28.504377)
+	Accepted 1000/5001 (acceptance rate: 20.00%)
+	Elapsed time: 00:00:25
+
+Generation 7/8 (epsilon: 20.493901)
+	Accepted 1000/8414 (acceptance rate: 11.88%)
+	Elapsed time: 00:00:39
+
+Generation 8/8 (epsilon: 15.996089)
+	Accepted 1000/14717 (acceptance rate: 6.79%)
+	Elapsed time: 00:01:06
+=== Trajectory 2/3 ===
+Starting ABC-SMC with 1000 particles and 8 generations
+
+Generation 1/8 (epsilon: inf)
+	Accepted 1000/1000 (acceptance rate: 100.00%)
+	Elapsed time: 00:00:04
+
+Generation 2/8 (epsilon: 161.785352)
+	Accepted 1000/3218 (acceptance rate: 31.08%)
+	Elapsed time: 00:00:17
+
+Generation 3/8 (epsilon: 125.614489)
+	Accepted 1000/2886 (acceptance rate: 34.65%)
+	Elapsed time: 00:00:15
+
+Generation 4/8 (epsilon: 79.538419)
+	Accepted 1000/2801 (acceptance rate: 35.70%)
+	Elapsed time: 00:00:16
+
+Generation 5/8 (epsilon: 43.119020)
+	Accepted 1000/3360 (acceptance rate: 29.76%)
+	Elapsed time: 00:00:18
+
+Generation 6/8 (epsilon: 23.622021)
+	Accepted 1000/4981 (acceptance rate: 20.08%)
+	Elapsed time: 00:00:24
+
+Generation 7/8 (epsilon: 15.116216)
+	Accepted 1000/8216 (acceptance rate: 12.17%)
+	Elapsed time: 00:00:38
+
+Generation 8/8 (epsilon: 10.908712)
+	Accepted 1000/15990 (acceptance rate: 6.25%)
+	Elapsed time: 00:01:13
+=== Trajectory 3/3 ===
+Starting ABC-SMC with 1000 particles and 8 generations
+
+Generation 1/8 (epsilon: inf)
+	Accepted 1000/1000 (acceptance rate: 100.00%)
+	Elapsed time: 00:00:04
+
+Generation 2/8 (epsilon: 98.522836)
+	Accepted 1000/3187 (acceptance rate: 31.38%)
+	Elapsed time: 00:00:16
+
+Generation 3/8 (epsilon: 74.563731)
+	Accepted 1000/3001 (acceptance rate: 33.32%)
+	Elapsed time: 00:00:16
+
+Generation 4/8 (epsilon: 43.849166)
+	Accepted 1000/3170 (acceptance rate: 31.55%)
+	Elapsed time: 00:00:17
+
+Generation 5/8 (epsilon: 26.358107)
+	Accepted 1000/3445 (acceptance rate: 29.03%)
+	Elapsed time: 00:00:18
+
+Generation 6/8 (epsilon: 17.737671)
+	Accepted 1000/6122 (acceptance rate: 16.33%)
+	Elapsed time: 00:00:29
+
+Generation 7/8 (epsilon: 13.411741)
+	Accepted 1000/10060 (acceptance rate: 9.94%)
+	Elapsed time: 00:00:46
+
+Generation 8/8 (epsilon: 10.851267)
+	Accepted 1000/18794 (acceptance rate: 5.32%)
+	Elapsed time: 00:01:24
+
+Machine: Apple M1 Max; macOS-26.5.2-arm64-arm-64bit; jax 0.6.2 TFRT_CPU_0
+ data_sample             method    seconds  num_simulations  energy_score  reference_energy_score
+           0            ABC-SMC 199.334254          40852.0      0.089677                0.089677
+           0       PGF (as run)   0.562837              NaN      0.088841                0.088841
+           0  PGF (eager, warm)   0.016579              NaN           NaN                     NaN
+           0 PGF (jit, compile)   0.283721              NaN      0.088841                0.088841
+           0    PGF (jit, warm)   0.016403              NaN           NaN                     NaN
+           1            ABC-SMC 208.079952          42452.0      0.063885                0.063885
+           1       PGF (as run)   0.286761              NaN      0.069782                0.069782
+           1  PGF (eager, warm)   0.016829              NaN           NaN                     NaN
+           1 PGF (jit, compile)   0.290045              NaN      0.069782                0.069782
+           1    PGF (jit, warm)   0.016613              NaN           NaN                     NaN
+           2            ABC-SMC 235.020579          48779.0      0.019028                0.019028
+           2       PGF (as run)   0.289922              NaN      0.019912                0.019912
+           2  PGF (eager, warm)   0.016701              NaN           NaN                     NaN
+           2 PGF (jit, compile)   0.287630              NaN      0.019912                0.019912
+           2    PGF (jit, warm)   0.016478              NaN           NaN                     NaN
+
+Median seconds per method:
+method
+ABC-SMC               208.079952
+PGF (as run)            0.289922
+PGF (eager, warm)       0.016701
+PGF (jit, compile)      0.287630
+PGF (jit, warm)         0.016478
+Name: seconds, dtype: float64
+
+Saved 15 rows to dat/timing_weekly_cases.csv
