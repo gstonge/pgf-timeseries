@@ -65,8 +65,11 @@ def load_population(state: str = "California"):
     """Load population + contact matrix for a US state.
 
     Returns a SimpleNamespace with: population, C_sym, Nk, pk, n_groups, rho, beta.
-    The contact matrix is symmetrized so the per-source convention matches epgf;
-    see CLAUDE.md ("Critical model-spec gotcha: contact matrix reciprocity").
+
+    epydemix reads C[i,j] as the contacts of a susceptible i with group j, whereas
+    epgf reads it as the contacts an infectious i makes with group j. The two agree
+    only if contacts are reciprocal, C[i,j] * Nk[i] = C[j,i] * Nk[j]. The matrix
+    loaded by epydemix is not, so it is symmetrized here and both models use C_sym.
     """
     population = epydemix.population.load_epydemix_population(
         _epydemix_name(state), layers=['all']

@@ -1,6 +1,16 @@
 # pgf-timeseries
 Notebooks to generate figures for the paper: "Probability generating functions for epidemiological time series"
 
+## Installation
+
+The notebooks and scripts require two packages. Follow the installation
+instructions in their repositories:
+
+- [`epgf`](https://github.com/gstonge/epgf)
+- [`epydemix`](https://github.com/epistorm/epydemix)
+
+The figures also use `seaborn`.
+
 ## FluSight data
 
 We use weekly influenza hospital admissions in the United States from the CDC
